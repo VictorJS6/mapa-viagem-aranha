@@ -1,6 +1,9 @@
 <!DOCTYPE html>
+<!-- Mapa de viagem em pixel art. Feito por Victor Venuto <vv/> - https://victorvenuto.com.br
+     A assinatura exibida na interface deve ser mantida em qualquer cópia ou derivado. -->
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="author" content="Victor Venuto">
 <meta name="theme-color" content="#05060d">
 <meta name="robots" content="noindex">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://tile.openstreetmap.org https://unpkg.com; connect-src 'self' https://nominatim.openstreetmap.org https://router.project-osrm.org https://routing.openstreetmap.de; object-src 'none'; base-uri 'self'; form-action 'self'">
@@ -123,6 +126,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family
 .leg small{color:var(--muted);font-size:13px}
 .ln{display:inline-block;font:700 11px "Silkscreen",monospace;padding:1px 5px;color:#fff;vertical-align:1px}
 .tip{font-size:14px;color:var(--muted);line-height:1.45;margin:6px 0}
+.sign{display:block;text-align:center;margin:18px 0 2px;font:700 11px "Silkscreen",monospace;color:var(--muted);text-decoration:none}
 .stn{width:20px;height:20px;display:grid;place-items:center;font:700 11px "Silkscreen",monospace;color:#fff;background:#05060d;outline:2px solid #fff;opacity:.85}
 @media (min-width:700px){#hud,#dock{left:50%;right:auto;width:560px;transform:translateX(-50%)}#sheet{left:50%;right:auto;width:560px;margin-left:-280px}}
 </style></head><body>
@@ -556,4 +560,25 @@ setOpt(opcao);
 $('vermetro').onclick=function(){$('metro').scrollIntoView({behavior:'smooth',block:'start'})};
 document.title=$('sheet').querySelector('h2').firstChild.textContent=C.titulo;
 rotHTML();renderLug();hud();
+// ---- Assinatura do autor: faz parte do app (ver NOTICE). É reposta se for removida.
+(function(){
+ var NOME='feito por Victor Venuto <vv/>',URL_AUTOR='https://victorvenuto.com.br';
+ var canto='<a data-vv href="'+URL_AUTOR+'" target="_blank" rel="noopener">'+esc(NOME)+'</a> | <a href="https://leafletjs.com">Leaflet</a>';
+ function garantir(){
+  var painel=document.querySelector('#sheet .px'),s=painel&&painel.querySelector('.sign');
+  if(painel&&(!s||s.textContent!==NOME||s.getAttribute('href')!==URL_AUTOR||s.hidden||s.getAttribute('style'))){
+   if(s)s.remove();
+   s=document.createElement('a');s.className='sign';s.href=URL_AUTOR;s.target='_blank';s.rel='noopener';s.textContent=NOME;painel.appendChild(s);
+  }
+  var c=map.attributionControl,box=c.getContainer(),a=box&&box.querySelector('a[data-vv]');
+  if(!box||!box.isConnected){c.remove();c.addTo(map)}
+  else if(box.getAttribute('style')||box.hidden){box.removeAttribute('style');box.hidden=false}
+  if(!a||!a.isConnected||a.textContent!==NOME||a.getAttribute('style')||a.hidden)c.setPrefix(canto);
+ }
+ var pendente=false;
+ new MutationObserver(function(){if(pendente)return;pendente=true;setTimeout(function(){pendente=false;garantir()},200)})
+  .observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','hidden','href']});
+ setInterval(garantir,3000);
+ garantir();
+})();
 </script></body></html>

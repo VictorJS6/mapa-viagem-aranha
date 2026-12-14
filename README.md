@@ -1,4 +1,4 @@
-# Mapa de viagem para casais, com tema de aranha 🕷️
+# Mapa de viagem para casais, com tema de aranha 🕷️ · por Victor Venuto
 
 Um mapa de celular em estilo pixel art para usar durante a viagem. Você coloca o roteiro, a hospedagem e os trajetos num único arquivo e publica em qualquer hospedagem de site estático.
 
@@ -36,6 +36,10 @@ Depois acesse `http://localhost:8000`.
 
 Tudo que está em `config.js` fica visível para quem tiver o link, e para sempre no histórico se o repositório for público. Evite endereço exato da hospedagem, datas e nomes completos em repositórios públicos. A página vem com `noindex`, mas isso não a protege.
 
+## Assinatura e atribuição (obrigatória)
+
+A assinatura **"feito por Victor Venuto"**, com link para [victorvenuto.com.br](https://victorvenuto.com.br), aparece no canto do mapa e no fim do painel VIAGEM. Quem usar, copiar ou adaptar o projeto **deve manter a assinatura visível** e o crédito ao autor. A licença é a **MIT com uma cláusula de atribuição** (ver `LICENSE` e `NOTICE`), portanto não é a MIT padrão.
+
 ## Como publicar
 
 GPS e bússola **exigem HTTPS** (ou `localhost`).
@@ -71,8 +75,8 @@ O mapa usa os blocos do OpenStreetMap, a busca do Nominatim e as rotas do OSRM (
 - [Leaflet](https://leafletjs.com/) (BSD-2-Clause).
 - [leaflet-rotate](https://github.com/Raruto/leaflet-rotate) (GPL-3.0), carregado do unpkg e não incluído neste repositório. Se for redistribuir ou usar comercialmente, confira os termos dele.
 - Fontes Pixelify Sans e Silkscreen (Google Fonts, OFL).
-- O código deste repositório está sob a licença MIT (`LICENSE`).
+- O código deste repositório está sob a licença MIT com cláusula de atribuição (`LICENSE`).
 
 ## English
 
-A mobile-first pixel-art travel map for couples, with a fan-made spider theme (not affiliated with Marvel or Disney, hand-drawn art only). Edit `config.js` (it ships with a fictional example in Rio de Janeiro) and host the folder on any static HTTPS host. It offers live GPS, compass heading, map rotation, track recording, saved places and in-map walking or driving routes. The interface is in Portuguese. Public OpenStreetMap, Nominatim and OSRM servers have usage limits; use your own service in production.
+A mobile-first pixel-art travel map for couples, with a fan-made spider theme (not affiliated with Marvel or Disney, hand-drawn art only). Keeping the on-screen credit "feito por Victor Venuto" is required (MIT plus an attribution clause, see `LICENSE`). Edit `config.js` (it ships with a fictional example in Rio de Janeiro) and host the folder on any static HTTPS host. It offers live GPS, compass heading, map rotation, track recording, saved places and in-map walking or driving routes. The interface is in Portuguese. Public OpenStreetMap, Nominatim and OSRM servers have usage limits; use your own service in production.
