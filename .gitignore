@@ -1,0 +1,10 @@
+.env
+.env.*
+*.db
+*.sqlite
+*.bak
+*.key
+*.pem
+.DS_Store
+Thumbs.db
+node_modules/
